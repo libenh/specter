@@ -13,7 +13,7 @@ _if_needed=0
 case "${1:-}" in --if-needed) _if_needed=1 ;; esac
 
 detect_keystore_manager
-ksm_available || die "No keystore manager (Tricky Store / TEESimulator / OhMyKeymint) data directory found"
+ksm_available || die "OhMyKeymint data directory not found or module is not enabled"
 
 ensure_dir "$SPECTER_DIR/tmp"
 chmod 700 "$SPECTER_DIR/tmp" 2>/dev/null || true
