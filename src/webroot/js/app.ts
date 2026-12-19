@@ -248,7 +248,7 @@ async function wireConflictToggles() {
   const entries = data.map(m => ({ key: m.key, features: m.features, prioritySpecter: m.prioritySpecter }));
   const applyOwnership = () => {
     const moduleOwns = entries.some(e =>
-      e.features.split(',').map(feature => feature.trim()).includes('security_patch') && !e.prioritySpecter,
+      (e.features || '').split(',').map(feature => feature.trim()).includes('security_patch') && !e.prioritySpecter,
     );
     document.getElementById('security-patch-btn')?.toggleAttribute('hidden', moduleOwns);
     document.getElementById('toggle-action_security_patch')?.toggleAttribute('hidden', moduleOwns);
