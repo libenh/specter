@@ -5,7 +5,7 @@ mkdir -p "$TEST_ROOT/webroot/json"
 cp "$REPO_ROOT/src/config/conflicts.txt" "$CONFIG_DIR/conflicts.txt"
 mk_module playintegrityfix "Play Integrity Fix"
 mk_module hma_oss "HMA-OSS"
-mk_module teesim "TEESimulator"
+mk_module zygisk_nohello "NoHello"
 export SPECTER_MODULES_STATE="$TEST_ROOT/webroot/json/modules_state.json"
 
 run_feature modules_state.sh
@@ -16,7 +16,7 @@ _snapshot=$(cat "$OUT" 2>/dev/null || true)
 assert_file_exists "snapshot file written" "$OUT"
 assert_contains "installed module listed" "$_snapshot" '"playintegrityfix":true'
 assert_contains "second installed module listed" "$_snapshot" '"hma_oss":true'
-assert_contains "passive conflict listed" "$_snapshot" '"key":"teesim"'
+assert_contains "passive conflict listed" "$_snapshot" '"key":"zygisk_nohello"'
 assert_contains "conflict ownership included" "$_snapshot" '"prioritySpecter":true'
 assert_not_contains "absent module omitted" "$_snapshot" '"zygisksu":true'
 assert_contains "snapshot timestamp included" "$_snapshot" '"checked_at"'
