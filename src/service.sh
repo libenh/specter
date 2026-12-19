@@ -58,9 +58,6 @@ unset _bf _bf_default
 
 [ "$(cfg_get toggle_prop_handler 1)" != "0" ] && sh "$MODDIR/features/boot_state_props.sh" >"$SPECTER_DIR/log/boot_state_props.log" 2>&1 || true
 
-# Before keystore_info / first_boot (refresh_module_description enforces again later).
-ksm_enforce_singleton >/dev/null || true
-
 sh "$MODDIR/features/keystore_info.sh" >"$SPECTER_DIR/log/keystore_info.log" 2>&1 || true
 sh "$MODDIR/features/modules_state.sh" >/dev/null 2>&1 || true
 write_webui_state
