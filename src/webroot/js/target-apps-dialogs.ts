@@ -18,28 +18,6 @@ export interface TargetDialogsContext {
   list: HTMLElement;
 }
 
-function paintSeg(root: HTMLElement): void {
-    const rootStyle = document.documentElement.style;
-    const colors: Record<string, [string, string]> = {
-      bare: [rootStyle.getPropertyValue('--md-sys-color-primary').trim(), rootStyle.getPropertyValue('--md-sys-color-on-primary').trim()],
-      conditional: [rootStyle.getPropertyValue('--md-sys-color-tertiary').trim(), rootStyle.getPropertyValue('--md-sys-color-on-tertiary').trim()],
-      force: [rootStyle.getPropertyValue('--md-sys-color-error').trim(), rootStyle.getPropertyValue('--md-sys-color-on-error').trim()],
-      patch: [rootStyle.getPropertyValue('--md-sys-color-primary').trim(), rootStyle.getPropertyValue('--md-sys-color-on-primary').trim()],
-      generation: [rootStyle.getPropertyValue('--md-sys-color-error').trim(), rootStyle.getPropertyValue('--md-sys-color-on-error').trim()],
-    };
-    root.querySelectorAll<HTMLElement>('md-outlined-segmented-button').forEach(btn => {
-      const val = btn.getAttribute('value');
-      if (!val) return;
-      const pair = colors[val];
-      if (!pair || !pair[0] || !pair[1]) return;
-      const [bg, fg] = pair;
-      btn.classList.add('segmented-flex');
-      btn.style.setProperty('--md-outlined-segmented-button-selected-container-color', bg);
-      btn.style.setProperty('--md-outlined-segmented-button-selected-label-text-color', fg);
-      btn.style.setProperty('--md-outlined-segmented-button-selected-icon-color', fg);
-    });
-  }
-
 export function openModeSubpage(ctx: TargetDialogsContext): Promise<SubPageInstance> {
   const currentMode = ctx.getDefaultMode();
 
