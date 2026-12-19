@@ -2,9 +2,10 @@ plan "keybox_info.sh writes the detail snapshot"
 
 bootstrap
 source_libs
-mk_module tricky_store "Tricky Store"
+mk_module oh_my_keymint "OhMyKeymint"
+mkdir -p "$OMK_DIR"
+printf '<keybox/>\n' > "$OMK_KEYBOX"
 detect_keystore_manager
-printf '<keybox/>\n' > "$KSM_KEYBOX"
 export SPECTER_KEYBOX_INFO="$TEST_ROOT/keybox_info.json"
 
 # Keep the network checks deterministic and offline.
