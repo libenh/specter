@@ -279,23 +279,23 @@ describe('app bootstrap', () => {
 
   it('builds conflict rows, applies module ownership and handles switch changes', async () => {
     h.conflicts = [{
-      key: 'teesim', friendlyName: 'TEE Simulator', features: 'security_patch', prioritySpecter: false,
+      key: 'test_module', friendlyName: 'Test module', features: 'security_patch', prioritySpecter: false,
     }];
     await boot();
     await h.pageCallbacks.get('tools-page')!();
 
     const section = document.getElementById('conflicts-section')!;
     expect(section.style.display).toBe('');
-    const row = section.querySelector('#conflict-row-teesim');
+    const row = section.querySelector('#conflict-row-test_module');
     expect(row).not.toBeNull();
-    expect(row!.querySelector('[slot="headline"]')?.textContent).toBe('TEE Simulator');
-    expect(document.getElementById('conflict-hint-teesim')?.textContent)
+    expect(row!.querySelector('[slot="headline"]')?.textContent).toBe('Test module');
+    expect(document.getElementById('conflict-hint-test_module')?.textContent)
       .toContain('Covers: security_patch');
     // Module owns security patch -> Specter controls hidden
     expect(document.getElementById('security-patch-btn')!.hasAttribute('hidden')).toBe(true);
     expect(document.getElementById('toggle-action_security_patch')!.hasAttribute('hidden')).toBe(true);
 
-    const sw = section.querySelector('#conflict-switch-teesim') as HTMLElement & { selected: boolean; disabled: boolean };
+    const sw = section.querySelector('#conflict-switch-test_module') as HTMLElement & { selected: boolean; disabled: boolean };
     expect(sw.selected).toBe(true); // module priority
 
     // Hand control back to Specter
@@ -305,7 +305,7 @@ describe('app bootstrap', () => {
       expect(m.showToast).toHaveBeenCalledWith(
         expect.stringContaining('Specter handles it'), expect.objectContaining({ type: 'success' }));
     });
-    expect(m.exec).toHaveBeenCalledWith(expect.stringContaining("set 'teesim' 'priority_specter'"));
+    expect(m.exec).toHaveBeenCalledWith(expect.stringContaining("set 'test_module' 'priority_specter'"));
     expect(document.getElementById('security-patch-btn')!.hasAttribute('hidden')).toBe(false);
 
     // A failing update reverts the switch and toasts an error
