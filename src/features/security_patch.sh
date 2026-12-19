@@ -169,7 +169,7 @@ case "${1:-}" in
     ;;
 esac
 
-ksm_available || die "No keystore manager (Tricky Store / TEESimulator / OhMyKeymint) data directory found"
+ksm_available || die "OhMyKeymint data directory not found"
 
 if [ "$SPECTER_FIRST_BOOT" = "1" ]; then
   _existing=$(ksm_get_security_patch 2>/dev/null) || _existing=""
