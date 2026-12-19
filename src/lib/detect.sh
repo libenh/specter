@@ -76,15 +76,8 @@ _zygisk_variant() {
   echo ""
 }
 
-_ts_prop() {
-  module_detect "tricky_store"
-}
-
 _omk_prop() {
   module_detect "${OMK_MODULE##*/}" && return 0
 }
 
-_teesim_prop() {
-  module_detect "teesim"
-}
 
