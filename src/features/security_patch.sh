@@ -41,19 +41,9 @@ _validate_patch_date() {
 _is_intentional_spoofed_patch() {
   _validate_patch_date "$1" >/dev/null && return 0
   case "$KSM_FORMAT" in
-    ini)
-      case "$1" in no|prop) return 0 ;; esac
-      printf '%s\n' "$1" | grep -qE '^([0-9]{4}|YYYY)([0-9]{2}|MM)([0-9]{2}|DD)$' && return 0
-      ;;
     toml)
       case "$1" in
         auto|latest) return 0 ;;
-      esac
-      ;;
-    json)
-      # TEESimulator WebUI patch tokens — never clobber them.
-      case "$1" in
-        today|no|harvested|system_property) return 0 ;;
       esac
       ;;
   esac
@@ -172,7 +162,7 @@ case "${1:-}" in
         ;;
       *) die "security_patch.sh --set requires a YYYY-MM-DD date" ;;
     esac
-    ksm_available || die "No keystore manager (Tricky Store / TEESimulator / OhMyKeymint) data directory found"
+    ksm_available || die "OhMyKeymint data directory not found"
     ksm_set_security_patch "$2" || die "Failed to write $KSM_CONFIG"
     log_i "SECURITY_PATCH" "Security patch manually set to $2"
     exit 0
