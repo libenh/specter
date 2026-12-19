@@ -12,7 +12,7 @@ const state = vi.hoisted(() => ({
 
 const {
   exec, cfgGet, fetchJson, showToast, showLoadingToast, updateToast, appendToOutput,
-  openModeDialog, openRegenerateDialog, openTeesimModeDialog,
+  openModeDialog, openRegenerateDialog,
 } = vi.hoisted(() => {
   const showToast = vi.fn();
   return {
@@ -27,7 +27,6 @@ const {
     appendToOutput: vi.fn(),
     openModeDialog: vi.fn(),
     openRegenerateDialog: vi.fn(),
-    openTeesimModeDialog: vi.fn(),
   };
 });
 
@@ -62,7 +61,7 @@ vi.mock('./target-apps-icons.js', () => ({
   },
 }));
 vi.mock('./target-apps-dialogs.js', () => ({
-  openModeDialog, openModeSubpage: openModeDialog, openRegenerateDialog, openTeesimModeDialog,
+  openModeDialog, openModeSubpage: openModeDialog, openRegenerateDialog,
 }));
 vi.mock('./overlay-a11y.js', () => ({ setupOverlayA11y: () => () => {} }));
 vi.mock('./menu-utils.js', () => ({ closeMenu: vi.fn(), wireMenuTrigger: vi.fn() }));
@@ -70,7 +69,7 @@ vi.mock('./material-subpages.js', () => ({}));
 
 import { openTargetAppsManager } from './target-apps.js';
 
-const TARGET_LIST = 'com.a.app!\ncom.b.app?\ncom.c.app\n';
+const TARGET_LIST = 'com.a.app\ncom.b.app\ncom.c.app\n';
 const USER_PKGS = 'package:com.a.app\npackage:com.b.app\npackage:com.c.app\npackage:com.d.app\n';
 
 function execImpl(cmd: string) {
@@ -111,7 +110,7 @@ describe('target apps manager', () => {
     state.paintCallback = null;
     state.blacklistFile = 'com.b.app\n';
     state.denylist = '';
-    state.km = { format: 'txt', perAppModes: true };
+    state.km = { format: 'toml', perAppModes: false };
     exec.mockReset();
     exec.mockImplementation(async (cmd: string) => execImpl(cmd));
     cfgGet.mockClear();
@@ -119,26 +118,24 @@ describe('target apps manager', () => {
     showToast.mockClear();
     openModeDialog.mockClear();
     openRegenerateDialog.mockClear();
-    openTeesimModeDialog.mockClear();
     window.isOverlayOpen = false;
   });
 
-  it('loads user apps with states parsed from the target list suffixes', async () => {
+  it('loads OMK scoop membership as bare selected states', async () => {
     await openTargetAppsManager();
 
     expect(items().map(i => [i.pkg, i.state])).toEqual([
-      ['com.a.app', 'force'],
-      ['com.b.app', 'conditional'],
+      ['com.a.app', 'bare'],
+      ['com.b.app', 'bare'],
       ['com.c.app', 'bare'],
       ['com.d.app', 'unchecked'],
     ]);
     expect((document.querySelector('#ta-loading') as HTMLElement).style.display).toBe('none');
-    // force renders "!" and conditional "?" in the state circle
-    expect(itemByPkg('com.a.app').el.querySelector('.ta-state-text')?.textContent).toBe('!');
-    expect(itemByPkg('com.b.app').el.querySelector('.ta-state-text')?.textContent).toBe('?');
+    expect(itemByPkg('com.a.app').el.querySelector('.ta-state-text')?.textContent).toBe('');
+    expect(itemByPkg('com.b.app').el.querySelector('.ta-state-text')?.textContent).toBe('');
   });
 
-  it('toggles apps with item clicks and cycles modes with circle clicks', async () => {
+  it('toggles OMK scoop membership with item and state-circle clicks', async () => {
     await openTargetAppsManager();
 
     click(itemByPkg('com.d.app').el);
@@ -147,14 +144,12 @@ describe('target apps manager', () => {
     expect(itemByPkg('com.d.app').state).toBe('unchecked');
 
     const circleOf = (pkg: string) => itemByPkg(pkg).el.querySelector('.ta-state-circle')!;
-    click(circleOf('com.a.app')); // force -> bare (wrap)
+    click(circleOf('com.a.app')); // selected -> unchecked
+    expect(itemByPkg('com.a.app').state).toBe('unchecked');
+    click(circleOf('com.a.app')); // unchecked -> selected
     expect(itemByPkg('com.a.app').state).toBe('bare');
-    click(circleOf('com.a.app')); // bare -> conditional
-    expect(itemByPkg('com.a.app').state).toBe('conditional');
-    click(circleOf('com.a.app')); // conditional -> force
-    expect(itemByPkg('com.a.app').state).toBe('force');
-    click(circleOf('com.c.app')); // bare -> conditional; item handler must not also fire
-    expect(itemByPkg('com.c.app').state).toBe('conditional');
+    click(circleOf('com.c.app')); // toggles membership without triggering the row click
+    expect(itemByPkg('com.c.app').state).toBe('unchecked');
   });
 
   it('paints the page and skeleton before loading the list', async () => {
@@ -232,25 +227,10 @@ describe('target apps manager', () => {
     expect(items()).toHaveLength(4);
   });
 
-  it('filters by mode using the mode filter dropdown', async () => {
+  it('does not expose per-app mode filters for OMK', async () => {
     await openTargetAppsManager();
 
-    const pickModeFilter = (value: string) => {
-      const root = document.querySelector('[data-filter-id="ta-mode-filter"]')!;
-      click(root.querySelector('.filter-trigger')!);
-      click(root.querySelector(`.filter-option[data-value="${value}"]`)!);
-    };
-
-    pickModeFilter('bare');
-    expect(items().map(i => i.pkg)).toEqual(['com.c.app']);
-
-    pickModeFilter('conditional');
-    expect(items().map(i => i.pkg)).toEqual(['com.b.app']);
-
-    pickModeFilter('force');
-    expect(items().map(i => i.pkg)).toEqual(['com.a.app']);
-
-    pickModeFilter('all');
+    expect(document.querySelector('[data-filter-id="ta-mode-filter"]')).toBeNull();
     expect(items()).toHaveLength(4);
   });
 
@@ -322,7 +302,7 @@ describe('target apps manager', () => {
     expect(items().every(i => i.state === 'bare')).toBe(true);
   });
 
-  it('applies the target list through the staging write with mode suffixes', async () => {
+  it('applies OMK scoop membership through the staging write without suffixes', async () => {
     await openTargetAppsManager();
 
     click(document.querySelector('#ta-apply')!);
@@ -331,7 +311,7 @@ describe('target apps manager', () => {
     });
     const staging = execCalls().find(cmd => cmd.includes('base64 -d'))!;
     const b64 = staging.match(/printf '%s' '([^']+)'/)![1]!;
-    expect(atob(b64)).toBe('com.a.app!\ncom.b.app?\ncom.c.app');
+    expect(atob(b64)).toBe('com.a.app\ncom.b.app\ncom.c.app');
     expect(showToast).toHaveBeenCalledWith('Target list saved', expect.objectContaining({ type: 'success' }));
   });
 
@@ -422,12 +402,11 @@ describe('target apps manager', () => {
     });
   });
 
-  it('routes the mode and regenerate menu entries to their dialogs', async () => {
+  it('hides per-app mode controls and routes regenerate to its dialog', async () => {
     await openTargetAppsManager();
 
-    click(document.querySelector('#ta-mode')!);
-    expect(openModeDialog).toHaveBeenCalledTimes(1);
-    expect(openTeesimModeDialog).not.toHaveBeenCalled();
+    expect((document.querySelector('#ta-mode') as HTMLElement).hidden).toBe(true);
+    expect(openModeDialog).not.toHaveBeenCalled();
 
     click(document.querySelector('#ta-regenerate')!);
     expect(openRegenerateDialog).toHaveBeenCalledTimes(1);
@@ -436,23 +415,6 @@ describe('target apps manager', () => {
     const before = listRawCalls();
     click(document.querySelector('#ta-refresh')!);
     await vi.waitFor(() => expect(listRawCalls()).toBe(before + 1));
-  });
-
-  it('uses the TEESimulator mode dialog and binary toggling in json mode', async () => {
-    state.km = { format: 'json' };
-    await openTargetAppsManager();
-
-    // Without per-app modes the "!" suffix is not honored: the app loads bare.
-    expect(itemByPkg('com.a.app').state).toBe('bare');
-    expect(document.querySelector('#ta-mode [slot="headline"]')?.textContent).toBe('Operation Mode');
-
-    click(document.querySelector('#ta-mode')!);
-    expect(openTeesimModeDialog).toHaveBeenCalledTimes(1);
-    expect(openModeDialog).not.toHaveBeenCalled();
-
-    const circle = itemByPkg('com.a.app').el.querySelector('.ta-state-circle')!;
-    click(circle);
-    expect(itemByPkg('com.a.app').state).toBe('unchecked');
   });
 
   it('shows a load error when the target list cannot be read', async () => {
