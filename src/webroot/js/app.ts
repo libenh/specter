@@ -245,10 +245,11 @@ async function wireConflictToggles() {
   if (!section) return;
 
   // Module-owned features get their Specter controls hidden (see applyOwnership).
-  const entries = data.map(m => ({ key: m.key, prioritySpecter: m.prioritySpecter }));
+  const entries = data.map(m => ({ key: m.key, features: m.features, prioritySpecter: m.prioritySpecter }));
   const applyOwnership = () => {
-    const te = entries.find(e => e.key === 'teesim');
-    const moduleOwns = te ? !te.prioritySpecter : false;
+    const moduleOwns = entries.some(e =>
+      e.features.split(',').map(feature => feature.trim()).includes('security_patch') && !e.prioritySpecter,
+    );
     document.getElementById('security-patch-btn')?.toggleAttribute('hidden', moduleOwns);
     document.getElementById('toggle-action_security_patch')?.toggleAttribute('hidden', moduleOwns);
   };
