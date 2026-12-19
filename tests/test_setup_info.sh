@@ -3,10 +3,11 @@ plan "setup_info.sh produces a redacted, valid setup snapshot"
 bootstrap
 source_libs
 
-mk_module tricky_store "Tricky Store"
-printf 'name=Tricky Store\nversion=1.2.3\n' > "$MODULES_BASE/tricky_store/module.prop"
-printf 'com.example.one\ncom.example.two\n' > "$TRICKY_DIR/target.txt"
-printf '2026-10-05\n' > "$TRICKY_DIR/security_patch.txt"
+mk_module oh_my_keymint "OhMyKeymint"
+printf 'name=OhMyKeymint\nversion=3.0.0\n' > "$MODULES_BASE/oh_my_keymint/module.prop"
+mkdir -p "$OMK_DIR"
+printf 'version = 3\n[main]\nlog_level = "info"\n[trust]\nos_version = 17\nsecurity_patch = "2026-10-05"\n' > "$OMK_CONFIG"
+printf 'scoop = ["com.example.one", "com.example.two"]\n' > "$OMK_INJECTOR"
 
 mk_module playintegrityfix "Play Integrity Fix"
 printf 'name=Play Integrity Fix\nversion=2.0.0\n' > "$MODULES_BASE/playintegrityfix/module.prop"
@@ -33,7 +34,7 @@ p = sys.argv[1]
 data = json.load(open(p))
 assert data['device']['android'] == '17', data['device']
 assert '/data/adb/' not in json.dumps(data), 'paths leaked into setup snapshot'
-assert any(m['id'] == 'keystore' and m['version'] == '1.2.3' for m in data['modules'])
+assert any(m['id'] == 'keystore' and m['version'] == '3.0.0' for m in data['modules'])
 pif = next(m for m in data['modules'] if m['id'] == 'pif')
 assert any(r['label'] == 'Spoofed device' for r in pif['rows']), pif
 assert not any(r['label'] in ('Model', 'Manufacturer') for r in pif['rows']), pif
@@ -65,7 +66,7 @@ assert_eq "missing optional modules hidden" "0" "$_py_hidden"
 
 # The snapshot must never contain keybox or module secret material.
 mkdir -p "$SPECTER_DIR"
-printf '%s' '<Keybox><PrivateKey>SECRET_KEYBOX_MARKER</PrivateKey></Keybox>' > "$TRICKY_DIR/keybox.xml"
+printf '%s' '<Keybox><PrivateKey>SECRET_KEYBOX_MARKER</PrivateKey></Keybox>' > "$OMK_KEYBOX"
 run_feature setup_info.sh >/dev/null 2>&1
 if grep -q 'SECRET_KEYBOX_MARKER' "$SPECTER_SETUP_INFO"; then
   fail "setup JSON redacts keybox material"
