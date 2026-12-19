@@ -50,18 +50,6 @@ case "$KSM_FORMAT" in
       _restored=$((_restored + 1))
     fi
     ;;
-  *)
-    if [ -f "$BACKUP_DIR/target.txt.bak" ] && [ -n "$KSM_TARGETS" ]; then
-      cp "$BACKUP_DIR/target.txt.bak" "$KSM_TARGETS"
-      log_i "RESTORE" "Restored target.txt"
-      _restored=$((_restored + 1))
-    fi
-    if [ -f "$BACKUP_DIR/security_patch.txt.bak" ] && [ -n "$KSM_CONFIG" ]; then
-      cp "$BACKUP_DIR/security_patch.txt.bak" "$KSM_CONFIG"
-      log_i "RESTORE" "Restored security_patch.txt"
-      _restored=$((_restored + 1))
-    fi
-    ;;
 esac
 
 if [ "$_restored" -eq 0 ]; then
