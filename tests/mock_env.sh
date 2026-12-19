@@ -12,6 +12,7 @@ bootstrap() {
   TMPDIR="$TEST_ROOT"; export TMPDIR
   MOCK_DIR="$TEST_ROOT/mock"; PROPS_DIR="$MOCK_DIR/props"; LOGS_DIR="$MOCK_DIR/logs"
   BIN_DIR="$TEST_ROOT/bin"; CONFIG_DIR="$TEST_ROOT/config"
+  mkdir -p "$BIN_DIR" "$CONFIG_DIR" "$PROPS_DIR" "$LOGS_DIR"
   SPECTER_DIR="$TEST_ROOT/specter"
   MODDIR="$TEST_ROOT"
   MODULES_BASE="$TEST_ROOT/modules"
