@@ -249,8 +249,7 @@ export function createTargetAdapter(): AppListPageAdapter {
       'ta-deselect-all': deselectAllAction,
       'ta-mode': ctx => {
         ctx.closeMenu();
-        if (ctx.ksmFormat === 'json') openTeesimModeDialog();
-        else if (ctx.supportsPerAppMode) void openModeSubpage(dialogsContext(ctx));
+        if (ctx.supportsPerAppMode) void openModeSubpage(dialogsContext(ctx));
       },
       'ta-regenerate': ctx => {
         ctx.closeMenu();
