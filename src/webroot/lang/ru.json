@@ -15,7 +15,7 @@
   "kb_local_section": "Пользовательский источник",
   "kb_specter_keyboxes": "Keybox от Specter",
   "menu_google_services": "Сервисы Google",
-  "menu_tricky_store": "Управление keystore",
+  "menu_keystore": "Управление keystore",
   "menu_import_keybox": "Установить Keybox",
   "menu_import_keybox_desc": "Просмотрите доступные keybox и установите один",
   "kb_catalog_auto": "Автоматически",
