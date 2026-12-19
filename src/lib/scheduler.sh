@@ -109,10 +109,6 @@ _setup_info_stale() {
     "$CONFIG_DIR"/val/*.val \
     /data/adb/modules/*/module.prop \
     "${MODULES_BASE}_update"/*/module.prop \
-    /data/adb/tricky_store/target.txt \
-    /data/adb/tricky_store/config.ini \
-    /data/adb/tricky_store/security_patch.txt \
-    /data/adb/teesim/config.json \
     /data/misc/keystore/omk/config.toml \
     /data/misc/keystore/omk/injector.toml \
     /data/adb/pif.prop \
