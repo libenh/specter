@@ -1,10 +1,9 @@
 // Dialogs used by the App Targeting overlay.
-import { exec, getModuleDir, spawnCommand } from './bridge.js';
+import { exec, getModuleDir } from './bridge.js';
 import { cfgSet } from './cfg.js';
-import { afterNextPaint, escapeHtml, shellEscape } from './utils.js';
-import { showToast, showLoadingToast, updateToast } from './toast.js';
+import { shellEscape } from './utils.js';
+import { showToast } from './toast.js';
 import { t } from './i18n.js';
-import { showDialog } from './dialog.js';
 import { openSubPage, type SubPageInstance } from './subpage.js';
 import { openAppRegenerateDialog } from './app-list-dialogs.js';
 import type { AppListEntry } from './app-list-model.js';
