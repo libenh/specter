@@ -15,7 +15,7 @@
   "kb_local_section": "自定义来源",
   "kb_specter_keyboxes": "Specter 密钥盒",
   "menu_google_services": "Google 服务",
-  "menu_tricky_store": "Keystore 管理",
+  "menu_keystore": "Keystore 管理",
   "menu_import_keybox": "安装 Keybox",
   "menu_import_keybox_desc": "浏览可用的 Keybox 并安装一个",
   "kb_catalog_auto": "自动",
