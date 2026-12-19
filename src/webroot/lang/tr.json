@@ -15,7 +15,7 @@
   "kb_local_section": "Özel kaynak",
   "kb_specter_keyboxes": "Specter keybox'ları",
   "menu_google_services": "Google Hizmetleri",
-  "menu_tricky_store": "Keystore Yönetimi",
+  "menu_keystore": "Keystore Yönetimi",
   "menu_import_keybox": "Keybox Yükle",
   "menu_import_keybox_desc": "Mevcut keybox'lara göz atın ve birini yükleyin",
   "kb_catalog_auto": "Otomatik",
