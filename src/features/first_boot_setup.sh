@@ -23,7 +23,7 @@ case "$KSM_FORMAT" in
     [ -f "$OMK_INJECTOR" ] && cp "$OMK_INJECTOR" "$BACKUP_DIR/injector.toml.bak"
     ksm_read_targets > "$BACKUP_DIR/targets.list.bak" 2>/dev/null
     _fbs_patch=$(sh "$MODDIR/security_patch.sh" --get 2>/dev/null) || _fbs_patch=""
-    [ -n "$_fbs_patch" ] && printf '%s\\n' "$_fbs_patch" > "$BACKUP_DIR/security_patch.value.bak"
+    [ -n "$_fbs_patch" ] && printf '%s\n' "$_fbs_patch" > "$BACKUP_DIR/security_patch.value.bak"
     unset _fbs_patch
     ;;
 esac
