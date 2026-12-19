@@ -33,7 +33,17 @@ case "$KSM_FORMAT" in
       _restored=$((_restored + 1))
     fi
     ;;
-  toml|json)
+  toml)
+    if [ -f "$BACKUP_DIR/config.toml.bak" ] && [ -f "$OMK_CONFIG" ]; then
+      _ksm_inplace_from "$BACKUP_DIR/config.toml.bak" "$OMK_CONFIG" || die "Failed to restore OMK config.toml"
+      log_i "RESTORE" "Restored OMK config.toml"
+      _restored=$((_restored + 1))
+    fi
+    if [ -f "$BACKUP_DIR/injector.toml.bak" ] && [ -f "$OMK_INJECTOR" ]; then
+      _ksm_inplace_from "$BACKUP_DIR/injector.toml.bak" "$OMK_INJECTOR" || die "Failed to restore OMK injector.toml"
+      log_i "RESTORE" "Restored OMK injector.toml"
+      _restored=$((_restored + 1))
+    fi
     if [ -f "$BACKUP_DIR/targets.list.bak" ]; then
       _rb_tmp="$SPECTER_DIR/.restore_targets.$$"
       cp "$BACKUP_DIR/targets.list.bak" "$_rb_tmp"
