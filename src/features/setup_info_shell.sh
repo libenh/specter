@@ -51,8 +51,6 @@ _prop_value() {
 
 _module_id_for() {
   case "$1" in
-    trickystore) printf '%s' "tricky_store" ;;
-    teesim) printf '%s' "teesim" ;;
     omk) printf '%s' "${OMK_MODULE##*/}" ;;
     pif) pif_module_id | tr -d '\n' ;;
     zygisk) printf '%s' "zygisksu" ;;
