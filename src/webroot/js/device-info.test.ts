@@ -237,13 +237,13 @@ describe('refreshKeystoreManager', () => {
     state.fetchJson.mockImplementation(async (url: string) => {
       if (url !== KSM_URL) return null;
       calls++;
-      return calls > 1 ? { id: 'te', name: 'TEESimulator' } : null;
+      return calls > 1 ? { id: 'omk', name: 'OhMyKeymint' } : null;
     });
     const data = await refreshKeystoreManager();
     expect(state.runScript).toHaveBeenCalledWith('keystore_info.sh', 'feature');
-    expect(data?.id).toBe('te');
-    expect((document.getElementById('omk-restart-btn') as HTMLElement).hidden).toBe(true);
-    expect(document.getElementById('sp-backend')!.textContent).toBe('TEESimulator');
+    expect(data?.id).toBe('omk');
+    expect((document.getElementById('omk-restart-btn') as HTMLElement).hidden).toBe(false);
+    expect(document.getElementById('sp-backend')!.textContent).toBe('OhMyKeymint');
   });
 
   it('returns null when the script also fails to produce data', async () => {
@@ -252,9 +252,9 @@ describe('refreshKeystoreManager', () => {
   });
 
   it('labels the backend from id, or Not Installed for none', async () => {
-    (window as any).__keystoreManagerPromise = Promise.resolve({ id: 'ts' });
+    (window as any).__keystoreManagerPromise = Promise.resolve({ id: 'unknown-backend' });
     await refreshKeystoreManager();
-    expect(document.getElementById('sp-backend')!.textContent).toBe('ts');
+    expect(document.getElementById('sp-backend')!.textContent).toBe('unknown-backend');
 
     (window as any).__keystoreManagerPromise = Promise.resolve({ id: 'none' });
     await refreshKeystoreManager();
