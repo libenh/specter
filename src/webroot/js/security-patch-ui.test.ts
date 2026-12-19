@@ -30,7 +30,7 @@ const {
     exec: vi.fn(async (_command: string) => ({ stdout: '2026-10-05', stderr: '', code: 0 })),
     spawnCommand: vi.fn(async (_command: string) => ({ stdout: '2026-10-05', stderr: '', code: 0 })),
     getModuleDir: vi.fn(() => '/data/adb/modules/specter'),
-    fetchJson: vi.fn(async () => ({ id: 'tricky_store' })),
+    fetchJson: vi.fn(async () => ({ id: 'omk' })),
     afterPaint: vi.fn((fn: () => void) => { paintState.callback = fn; }),
     showToast: vi.fn((message: string) => {
       const toast = document.createElement('div');
@@ -147,7 +147,7 @@ describe('security patch subpage', () => {
     getModuleDir.mockReturnValue('/data/adb/modules/specter');
     exec.mockResolvedValue({ stdout: '2026-10-05', stderr: '', code: 0 });
     spawnCommand.mockResolvedValue({ stdout: '2026-10-05', stderr: '', code: 0 });
-    fetchJson.mockResolvedValue({ id: 'tricky_store' });
+    fetchJson.mockResolvedValue({ id: 'omk' });
     afterPaint.mockImplementation((fn: () => void) => { paintState.callback = fn; });
   });
 
