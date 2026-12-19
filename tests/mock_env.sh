@@ -14,6 +14,7 @@ bootstrap() {
   BIN_DIR="$TEST_ROOT/bin"; CONFIG_DIR="$TEST_ROOT/config"
   mkdir -p "$BIN_DIR" "$CONFIG_DIR" "$PROPS_DIR" "$LOGS_DIR"
   SPECTER_DIR="$TEST_ROOT/specter"
+  mkdir -p "$SPECTER_DIR"
   MODDIR="$TEST_ROOT"
   MODULES_BASE="$TEST_ROOT/modules"
   OMK_MODULE="$MODULES_BASE/oh_my_keymint"
