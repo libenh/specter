@@ -13,7 +13,6 @@ FALLBACK_KEYBOXES="Yuri/8"
 : "${MODULES_BASE:=/data/adb/modules}"
 : "${SPECTER_DIR:=/data/adb/specter}"
 : "${CONFIG_DIR:=$SPECTER_DIR/config}"
-: "${TRICKY_DIR:=/data/adb/tricky_store}"
 # PIF module id: Fork renamed from playintegrityfix to playintegrityfork.
 # Prefer the Fork id when present, else the legacy id.
 pif_module_id() {
@@ -27,11 +26,7 @@ pif_module_id() {
 }
 : "${PIF_DIR:=$MODULES_BASE/$(pif_module_id)}"
 : "${ZYNEXT_DIR:=$MODULES_BASE/zygisksu}"
-: "${TARGET_FILE:=$TRICKY_DIR/keybox.xml}"
 : "${BACKUP_FILE:=$SPECTER_DIR/backup/keybox.xml.bak}"
-: "${TARGET_TXT:=$TRICKY_DIR/target.txt}"
-: "${TRICKY_CONFIG:=$TRICKY_DIR/config.ini}"
-: "${SECURITY_PATCH_FILE:=$TRICKY_DIR/security_patch.txt}"
 : "${GMS_PROPS_FILE:=/data/system/gms_certified_props.json}"
 : "${BACKUP_DIR:=$SPECTER_DIR/backup}"
 
@@ -76,11 +71,6 @@ pif_prop_candidates() {
 : "${OMK_INJECTOR:=$OMK_DIR/injector.toml}"
 : "${OMK_CONFIG:=$OMK_DIR/config.toml}"
 : "${OMK_RESTART_DIR:=/data/adb/omk}"
-
-# -- JingMatrix TEESimulator (id=teesim); RS still uses TRICKY_DIR --
-: "${TEESIM_DIR:=/data/adb/teesim}"
-: "${TEESIM_CONFIG:=$TEESIM_DIR/config.json}"
-: "${TEESIM_KEYBOX:=$TEESIM_DIR/keybox.xml}"
 
 # -- HMA-OSS (service data dir is /data/misc/hide_my_applist<random>) --
 : "${HMAOSS_BASE:=/data/misc}"
