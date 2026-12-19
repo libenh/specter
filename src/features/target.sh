@@ -27,7 +27,7 @@ case "${1:-}" in
 esac
 
 detect_keystore_manager
-ksm_available || die "No keystore manager (Tricky Store / TEESimulator / OhMyKeymint) data directory found"
+ksm_available || die "OhMyKeymint data directory not found"
 
 case "${1:-}" in
   --list)
