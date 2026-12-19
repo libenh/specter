@@ -1,9 +1,9 @@
-import { exec, spawnCommand, getModuleDir } from './bridge.js';
+import { spawnCommand, getModuleDir } from './bridge.js';
 import { cfgGet } from './cfg.js';
 import { shellEscape, fetchJson } from './utils.js';
 import { API_URLS } from './constants.js';
 import type { KeystoreManagerJson } from './types.js';
-import { openTeesimModeDialog, openModeSubpage, openRegenerateDialog } from './target-apps-dialogs.js';
+import { openModeSubpage, openRegenerateDialog } from './target-apps-dialogs.js';
 import type { TargetDialogsContext } from './target-apps-dialogs.js';
 import {
   importDenylistAction,
@@ -29,7 +29,7 @@ import { specterDir, stageContent } from './app-list-io.js';
 import type { AppListShellSpec } from './app-list-shell.js';
 
 export type { TargetState };
-export type KsmFormat = 'txt' | 'ini' | 'toml' | 'json' | '';
+export type KsmFormat = 'toml' | '';
 export type AppState = TargetAppState;
 export type TargetApp = AppListEntry<TargetAppState>;
 
@@ -60,7 +60,7 @@ const TARGET_VISUALS: Record<string, StateVisual> = {
   },
 };
 
-// target.txt (Tricky Store) / injector.toml (OhMyKeymint) — both via target.sh.
+// OMK injector.toml — accessed through target.sh.
 function targetScript(): string {
   const moddir = getModuleDir();
   if (!moddir) throw new Error('module dir unavailable');
@@ -227,9 +227,9 @@ export function createTargetAdapter(): AppListPageAdapter {
       ]);
 
       const fmt = km?.format || '';
-      ctx.ksmFormat = fmt === 'json' || fmt === 'toml' || fmt === 'txt' || fmt === 'ini' ? fmt : 'txt';
+      ctx.ksmFormat = fmt === 'toml' ? 'toml' : '';
       const perAppModes = km?.perAppModes;
-      ctx.supportsPerAppMode = perAppModes ?? (ctx.ksmFormat === 'txt' || ctx.ksmFormat === 'ini');
+      ctx.supportsPerAppMode = perAppModes ?? false;
       ctx.defaultPrimaryState = ctx.supportsPerAppMode ? (defaultModeVal || 'bare') : 'bare';
     },
     refreshConfig: async ctx => {
@@ -241,20 +241,7 @@ export function createTargetAdapter(): AppListPageAdapter {
       if (!modeItem) return;
       modeItem.hidden = ctx.ksmFormat === 'toml';
       const headline = modeItem.querySelector('[slot="headline"]');
-      if (headline) {
-        headline.textContent = ctx.ksmFormat === 'json'
-          ? ctx.t({ key: 'ta_teesim_mode_title', fallback: 'Operation Mode' })
-          : ctx.t({ key: 'ta_mode_menu', fallback: 'Default Mode' });
-      }
-      if (!modeItem.hidden && ctx.ksmFormat === 'json') {
-        exec(`sh ${shellEscape(getModuleDir() + '/webroot/common/conflicts.sh')} status 2>/dev/null || echo '[]'`).then(({ stdout }) => {
-          try {
-            const entries = JSON.parse(stdout) as Array<{ key: string; prioritySpecter: boolean }>;
-            const te = entries.find(e => e.key === 'teesim');
-            if (te && !te.prioritySpecter) modeItem.hidden = true;
-          } catch {}
-        }).catch(() => {});
-      }
+      if (headline) headline.textContent = ctx.t({ key: 'ta_mode_menu', fallback: 'Default Mode' });
     },
     menuActions: {
       'ta-refresh': refreshAction,
