@@ -15,7 +15,7 @@
   "kb_local_section": "Custom source",
   "kb_specter_keyboxes": "Specter keyboxes",
   "menu_google_services": "Google Services",
-  "menu_tricky_store": "Keystore Management",
+  "menu_keystore": "Keystore Management",
   "menu_import_keybox": "Install Keybox",
   "menu_import_keybox_desc": "Browse available keyboxes and install one",
   "kb_catalog_auto": "Automatic",
