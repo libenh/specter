@@ -23,11 +23,13 @@ assert_not_contains "list-raw: no legacy target suffix" "$_out" "com.omk.app!"
 _staging="$TEST_ROOT/staging.txt"
 printf 'com.new.app?\ncom.google.android.gms\nnot a package\n' > "$_staging"
 run_feature target.sh --set "$_staging" >/dev/null
+_rc=$?
+assert_exit_code "set: commits successfully" 0 "$_rc"
 _cfg=$(cat "$OMK_INJECTOR")
 assert_contains "set: new app committed" "$_cfg" "com.new.app"
 assert_not_contains "set: suffix stripped" "$_cfg" "com.new.app?"
 assert_contains "set: mandatory GMS kept" "$_cfg" "com.google.android.gms"
-assert_contains "set: existing OMK entry kept" "$_cfg" "com.omk.app"
+assert_not_contains "set: unselected OMK entry dropped" "$_cfg" "com.omk.app"
 assert_not_contains "set: invalid package dropped" "$_cfg" "not a package"
 assert_file_not_exists "set: staging consumed" "$_staging"
 
@@ -48,6 +50,8 @@ scoop = [
 ]
 EOF
 _out=$(run_feature target.sh --merge)
+_rc=$?
+assert_exit_code "merge: commits successfully" 0 "$_rc"
 assert_contains "merge: mode announced" "$_out" "Mode: merge"
 _cfg=$(cat "$OMK_INJECTOR")
 assert_contains "merge: existing kept" "$_cfg" "com.existing.app"
