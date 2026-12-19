@@ -267,7 +267,7 @@ else
   _added="${_merge_stats#* }"
 
   if [ -f "$_TMP_TARGET" ]; then
-    _txt_insert_default "$_TMP_TARGET" "$_TMP_ADD"
+    _target_merge_packages "$_TMP_TARGET" "$_TMP_ADD"
     _filter_blacklist "$_TMP_TARGET"
     ksm_commit_targets "$_TMP_TARGET"
   fi
