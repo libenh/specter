@@ -15,7 +15,7 @@
   "kb_local_section": "Egyéni forrás",
   "kb_specter_keyboxes": "Specter keyboxok",
   "menu_google_services": "Google szolgáltatások",
-  "menu_tricky_store": "Kulcstár konfiguráció",
+  "menu_keystore": "Kulcstár konfiguráció",
   "menu_import_keybox": "Keybox telepítése",
   "menu_import_keybox_desc": "Böngésszen az elérhető keyboxok között, és telepítsen egyet",
   "kb_catalog_auto": "Automatikus",
