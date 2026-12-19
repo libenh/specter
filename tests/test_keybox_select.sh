@@ -121,7 +121,8 @@ assert_eq "is_aosp: DeviceID alone is not enough" "1" "$?"
 bootstrap
 source_libs
 ln -sf /usr/bin/od "$BIN_DIR/od"
-mk_module tricky_store "Tricky Store"
+mk_module oh_my_keymint "OhMyKeymint"
+mkdir -p "$OMK_DIR"
 detect_keystore_manager
 openssl req -x509 -newkey rsa:2048 -nodes -keyout "$TEST_ROOT/key.pem" -out "$KSM_KEYBOX" -days 2 -subj '/CN=test' >/dev/null 2>&1
 _ki_info="$TEST_ROOT/keybox_info.json"
@@ -150,7 +151,8 @@ unset SPECTER_KEYBOX_INFO
 bootstrap
 source_libs
 ln -sf /usr/bin/od "$BIN_DIR/od"
-mk_module tricky_store "Tricky Store"
+mk_module oh_my_keymint "OhMyKeymint"
+mkdir -p "$OMK_DIR"
 detect_keystore_manager
 openssl req -x509 -newkey rsa:2048 -nodes -keyout "$TEST_ROOT/key.pem" -out "$KSM_KEYBOX" -days 2 -subj '/CN=test' >/dev/null 2>&1
 _ki_expired="$TEST_ROOT/keybox_info_expired.json"
