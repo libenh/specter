@@ -106,3 +106,41 @@ _filter_blacklist() {
   ' "$_fb_file" > "$_fb_tmp" 2>/dev/null && mv -f "$_fb_tmp" "$_fb_file" || rm -f "$_fb_tmp"
   unset _fb_file _fb_tmp
 }
+
+# Merge package names from ADD into TARGET, preserving existing entries first.
+# OMK stores a single scoop array; no TXT sections or per-app suffixes exist.
+_target_merge_packages() {
+  _tmp_target="$1"
+  _tmp_add="$2"
+  _tmp_out="${_tmp_target}.merge.$$"
+  [ -f "$_tmp_target" ] || : > "$_tmp_target"
+  [ -f "$_tmp_add" ] || : > "$_tmp_add"
+  awk -v add_file="$_tmp_add" '
+    function emit(value, base) {
+      sub(/\r$/, "", value)
+      sub(/^[[:space:]]+/, "", value)
+      sub(/[[:space:]]+$/, "", value)
+      base = value
+      sub(/[!?]$/, "", base)
+      if (base !~ /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$/) return
+      if (seen[base]++) return
+      print base
+    }
+    { emit($0) }
+    END {
+      while ((getline line < add_file) > 0) emit(line)
+      close(add_file)
+    }
+  ' "$_tmp_target" > "$_tmp_out" || {
+    rm -f "$_tmp_out"
+    unset _tmp_target _tmp_add _tmp_out
+    return 1
+  }
+  cat "$_tmp_out" > "$_tmp_target" || {
+    rm -f "$_tmp_out"
+    unset _tmp_target _tmp_add _tmp_out
+    return 1
+  }
+  rm -f "$_tmp_out"
+  unset _tmp_target _tmp_add _tmp_out
+}
