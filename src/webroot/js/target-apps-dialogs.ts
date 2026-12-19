@@ -47,7 +47,7 @@ export function openModeSubpage(ctx: TargetDialogsContext): Promise<SubPageInsta
   return openSubPage({
     id: 'target-default-mode',
     title: t('ta_mode_settings', 'Default Mode'),
-    description: t('ta_mode_desc', 'Controls the default mode suffix added to new app targets in Tricky Store'),
+    description: t('ta_mode_desc', 'Controls the default target state for new OMK scoop entries'),
     onClose: () => {
       window.isOverlayOpen = true;
       document.documentElement.style.overflow = 'hidden';
@@ -177,7 +177,7 @@ export function openRegenerateDialog(ctx: TargetDialogsContext) {
   openAppRegenerateDialog({
     confirmId: 'ta-regenerate-confirm',
     title: t('ta_regenerate', 'Regenerate'),
-    body: t('ta_regenerate_confirm', 'This will re-scan all installed apps and fully rebuild target.txt. Custom per-app states will be overwritten. A backup will be saved.'),
+    body: t('ta_regenerate_confirm', 'This will re-scan installed apps and rebuild the OMK scoop list. A backup will be saved.'),
     confirmLabel: t('ta_regenerate', 'Regenerate'),
     cancelLabel: t('dialog_cancel', 'Cancel'),
     successLabel: t('ta_regenerate_success', 'Target list regenerated'),
@@ -187,7 +187,7 @@ export function openRegenerateDialog(ctx: TargetDialogsContext) {
       await exec(`sh ${shellEscape(getModuleDir() + '/features/target.sh')}`);
     },
     refresh: ctx.refreshApps,
-    logStart: '[TARGET] Regenerating target.txt from all apps...',
+    logStart: '[TARGET] Regenerating OMK scoop list from installed apps...',
     logDone: '[TARGET] Regeneration complete',
     logFailed: '[TARGET] Regeneration failed',
   });
