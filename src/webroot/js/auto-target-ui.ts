@@ -111,7 +111,7 @@ export async function openAutoTargetDialog() {
   const instance = await openSubPage({
     id: 'auto-target',
     title: t('auto_target_title', 'Auto Targeting'),
-    description: t('auto_target_desc', 'Automatically watches for newly installed apps and adds them to Tricky Store target.txt.'),
+    description: t('auto_target_desc', 'Automatically watches for newly installed apps and adds them to OMK injector.toml.'),
     masterToggle: {
       key: 'toggle_auto_target',
       defaultVal: '1',
