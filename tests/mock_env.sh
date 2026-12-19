@@ -13,7 +13,6 @@ bootstrap() {
   MOCK_DIR="$TEST_ROOT/mock"; PROPS_DIR="$MOCK_DIR/props"; LOGS_DIR="$MOCK_DIR/logs"
   BIN_DIR="$TEST_ROOT/bin"; CONFIG_DIR="$TEST_ROOT/config"
   SPECTER_DIR="$TEST_ROOT/specter"
-  TRICKY_DIR="$TEST_ROOT/tricky_store"
   MODDIR="$TEST_ROOT"
   MODULES_BASE="$TEST_ROOT/modules"
   OMK_MODULE="$MODULES_BASE/oh_my_keymint"
@@ -22,13 +21,7 @@ bootstrap() {
   OMK_INJECTOR="$OMK_DIR/injector.toml"
   OMK_CONFIG="$OMK_DIR/config.toml"
   OMK_RESTART_DIR="$TEST_ROOT/omk_restart"
-  TEESIM_DIR="$TEST_ROOT/teesim"
-  TEESIM_CONFIG="$TEESIM_DIR/config.json"
-  TEESIM_KEYBOX="$TEESIM_DIR/keybox.xml"
-  mkdir -p "$PROPS_DIR" "$LOGS_DIR" "$BIN_DIR" "$CONFIG_DIR/val" "$SPECTER_DIR" "$TRICKY_DIR" "$MODULES_BASE"
-  export MOCK_DIR PROPS_DIR LOGS_DIR BIN_DIR CONFIG_DIR SPECTER_DIR TRICKY_DIR MODDIR
   export MODULES_BASE OMK_MODULE OMK_DIR OMK_KEYBOX OMK_INJECTOR OMK_CONFIG OMK_RESTART_DIR
-  export TEESIM_DIR TEESIM_CONFIG TEESIM_KEYBOX
 
   cat > "$BIN_DIR/resetprop" << 'MOCK'
 #!/bin/sh
@@ -99,31 +92,18 @@ source_libs() {
   . "$REPO_ROOT/src/lib/detect.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/props.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/keybox.sh" 2>/dev/null
-  . "$REPO_ROOT/src/lib/teesim.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/keystore_toml.sh" 2>/dev/null
-  . "$REPO_ROOT/src/lib/keystore_txt.sh" 2>/dev/null
-  . "$REPO_ROOT/src/lib/keystore_ini.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/keystore.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/conflicts.sh" 2>/dev/null
   . "$REPO_ROOT/src/lib/hma.sh" 2>/dev/null
   SPECTER_DIR="$TEST_ROOT/specter"
   GMS_PROPS_FILE="$TEST_ROOT/gms_certified_props.json"
   CONFLICT_BACKUP_FILE="$SPECTER_DIR/conflict_backups.txt"
-  # constants.sh only sets these on first use (:=), so re-derive them from
-  # the current TRICKY_DIR/OMK_DIR on every call — otherwise they stick to
-  # whichever TEST_ROOT was active the first time source_libs ran.
-  TARGET_FILE="$TRICKY_DIR/keybox.xml"
   BACKUP_FILE="$SPECTER_DIR/backup/keybox.xml.bak"
-  TARGET_TXT="$TRICKY_DIR/target.txt"
-  TRICKY_CONFIG="$TRICKY_DIR/config.ini"
-  SECURITY_PATCH_FILE="$TRICKY_DIR/security_patch.txt"
   BACKUP_DIR="$SPECTER_DIR/backup"
   OMK_KEYBOX="$OMK_DIR/keybox.xml"
   OMK_INJECTOR="$OMK_DIR/injector.toml"
   OMK_CONFIG="$OMK_DIR/config.toml"
-  TEESIM_DIR="$TEST_ROOT/teesim"
-  TEESIM_CONFIG="$TEESIM_DIR/config.json"
-  TEESIM_KEYBOX="$TEESIM_DIR/keybox.xml"
 }
 
 # Fakes an installed module by writing $MODULES_BASE/<id>/module.prop.
@@ -136,7 +116,7 @@ mk_module() {
 
 run_feature() {
   _feature="$1"; shift
-  PATH="$BIN_DIR:/usr/bin:/bin" MODULE_ROOT="$TEST_ROOT" MODDIR="$TEST_ROOT" SPECTER_DIR="$SPECTER_DIR" CONFIG_DIR="$CONFIG_DIR" TRICKY_DIR="$TRICKY_DIR" sh "$REPO_ROOT/src/features/$_feature" "$@" 2>&1
+  PATH="$BIN_DIR:/usr/bin:/bin" MODULE_ROOT="$TEST_ROOT" MODDIR="$TEST_ROOT" SPECTER_DIR="$SPECTER_DIR" CONFIG_DIR="$CONFIG_DIR" sh "$REPO_ROOT/src/features/$_feature" "$@" 2>&1
 }
 
 source_feature() {
