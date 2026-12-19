@@ -43,6 +43,19 @@ ksm_reload_injector() {
   touch "$OMK_RESTART_DIR/restart.injector" 2>/dev/null
 }
 
+_ksm_wait_file() {
+  _kwf_file="$1" _kwf_timeout="${2:-10}" _kwf_elapsed=0
+  while [ ! -f "$_kwf_file" ]; do
+    [ "$_kwf_elapsed" -lt "$_kwf_timeout" ] || {
+      unset _kwf_file _kwf_timeout _kwf_elapsed
+      return 1
+    }
+    sleep 1
+    _kwf_elapsed=$((_kwf_elapsed + 1))
+  done
+  unset _kwf_file _kwf_timeout _kwf_elapsed
+}
+
 _ksm_inplace_from() {
   _kif_src="$1" _kif_dst="$2"
   [ -f "$_kif_dst" ] || { unset _kif_src _kif_dst; return 1; }
