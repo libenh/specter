@@ -77,7 +77,7 @@ const fixture: SetupInfoJson = {
   modules: [
     {
       id: 'keystore',
-      name: 'TEESimulator',
+      name: 'OhMyKeymint',
       version: '2.0.0',
       rows: [{ label: 'State', value: 'Enabled' }, { label: 'Target count', value: '12' }],
     },
@@ -111,11 +111,11 @@ describe('setup page', () => {
 
   it('renders device, modules, features, and warnings through shared sections', async () => {
     await openSetupPage();
-    await vi.waitFor(() => expect(sectionLabels()).toContain('TEESimulator'));
+    await vi.waitFor(() => expect(sectionLabels()).toContain('OhMyKeymint'));
 
     expect(sectionLabels()).toEqual([
       'Device',
-      'TEESimulator',
+      'OhMyKeymint',
       'Play Integrity Fix',
       'HMA-OSS',
       'Specter features',
@@ -126,8 +126,8 @@ describe('setup page', () => {
     expect(rowsIn('Device')).toContainEqual(
       expect.objectContaining({ label: 'Android version', value: '17' }),
     );
-    expect(rowsIn('TEESimulator')[0]).toMatchObject({ label: 'Version', value: '2.0.0' });
-    expect(rowsIn('TEESimulator')).toContainEqual(
+    expect(rowsIn('OhMyKeymint')[0]).toMatchObject({ label: 'Version', value: '2.0.0' });
+    expect(rowsIn('OhMyKeymint')).toContainEqual(
       expect.objectContaining({ label: 'Target count', value: '12' }),
     );
     expect(rowsIn('Play Integrity Fix')).toContainEqual(
@@ -147,7 +147,7 @@ describe('setup page', () => {
   it('renders the cached snapshot without running the shell', async () => {
     await openSetupPage();
 
-    expect(sectionLabels()).toContain('TEESimulator');
+    expect(sectionLabels()).toContain('OhMyKeymint');
     expect(rowsIn('Device')).toContainEqual(
       expect.objectContaining({ label: 'Android version', value: '17' }),
     );
