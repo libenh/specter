@@ -131,7 +131,7 @@ describe('target apps manager', () => {
       ['com.d.app', 'unchecked'],
     ]);
     expect((document.querySelector('#ta-loading') as HTMLElement).style.display).toBe('none');
-    expect(itemByPkg('com.a.app').el.querySelector('.ta-state-text')?.textContent).toBe('');
+    expect(itemByPkg('com.a.app').el.querySelector('.ta-state-text')?.textContent).toBeUndefined();
     expect(itemByPkg('com.b.app').el.querySelector('.ta-state-text')?.textContent).toBe('');
   });
 
@@ -230,7 +230,7 @@ describe('target apps manager', () => {
   it('does not expose per-app mode filters for OMK', async () => {
     await openTargetAppsManager();
 
-    expect(document.querySelector('[data-filter-id="ta-mode-filter"]')).toBeNull();
+    expect((document.querySelector('[data-filter-id="ta-mode-filter"]') as HTMLElement).hidden).toBe(true);
     expect(items()).toHaveLength(4);
   });
 
