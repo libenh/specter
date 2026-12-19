@@ -24,22 +24,6 @@ else
   ui_print "- Zygisk: none"
 fi
 
-# Tricky Store / Tricky Store OSS (id=tricky_store)
-_ts_name=$(_ts_prop)
-if [ -n "$_ts_name" ]; then
-  ui_print "- $_ts_name"
-else
-  ui_print "- Tricky Store: none"
-fi
-
-# JingMatrix TEESimulator 4.0 (id=teesim)
-_teesim_name=$(_teesim_prop)
-if [ -n "$_teesim_name" ]; then
-  ui_print "- $_teesim_name"
-else
-  ui_print "- TEESimulator: none"
-fi
-
 # OhMyKeymint version
 _omk_name=$(_omk_prop)
 if [ -n "$_omk_name" ]; then
@@ -60,23 +44,7 @@ ui_print ""
 
 unset _zygisk_name
 
-ksm_enforce_singleton | while IFS= read -r _ksm_id; do
-  [ -n "$_ksm_id" ] && ui_print "- Disabled $_ksm_id (keystore conflict)"
-done
-
-if ! module_enabled teesim >/dev/null \
-  && ! module_enabled tricky_store >/dev/null \
-  && ! module_enabled "${OMK_MODULE##*/}" >/dev/null; then
-  ui_print "- Installing Tricky Store OSS.."
-  if install_module_from_github "beakthoven/TrickyStoreOSS" "Tricky Store OSS"; then
-    ui_print "- Tricky Store OSS installed"
-  else
-    ui_print "- Tricky Store OSS not available"
-  fi
-else
-  ui_print "- Keystore backend present, skipping Tricky Store OSS"
-fi
-unset _ts_name _teesim_name _omk_name
+unset _omk_name
 
 # Mark first-boot setup as pending (runs once after reboot in service.sh)
 mkdir -p "$SPECTER_DIR"
