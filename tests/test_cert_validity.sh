@@ -24,7 +24,8 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout "$TEST_ROOT/ca2.key" -out "$TE
 openssl x509 -req -in "$TEST_ROOT/leaf.csr" -CA "$TEST_ROOT/ca2.pem" -CAkey "$TEST_ROOT/ca2.key" -CAcreateserial -out "$TEST_ROOT/leaf2.pem" -days 3650 >/dev/null 2>&1
 cat "$TEST_ROOT/leaf2.pem" "$TEST_ROOT/ca2.pem" > "$TEST_ROOT/leafchain.pem"
 assert_eq "certificate: expired leaf, valid root" "expired" "$(keybox_cert_validity "$TEST_ROOT/leafchain.pem" "$(date -u -d '+20 years' +%Y%m%d%H%M%S)")"
-mk_module tricky_store "Tricky Store"
+mk_module oh_my_keymint "OhMyKeymint"
+mkdir -p "$OMK_DIR"
 detect_keystore_manager
 cp "$TEST_ROOT/cert.pem" "$KSM_KEYBOX"
 export SPECTER_KEYBOX_INFO="$TEST_ROOT/info.json"
