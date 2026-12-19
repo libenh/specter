@@ -7,7 +7,7 @@ mk_module treat_wheel "TreatWheel"
 
 # Passive conflicts default to module ownership when first detected.
 resolve_conflicts
-assert_eq "passive default: module owns prop_handler" "priority_module" "$(cfg_get conflict_treat_wheel)"
+assert_eq "passive default: module owns prop_handler" "priority_module" "$(cfg_get conflict_treat_wheel "")"
 _feature_should_run prop_handler && _run=run || _run=skip
 assert_eq "module priority: claimed feature skipped" "skip" "$_run"
 
