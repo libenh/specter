@@ -5,16 +5,15 @@ const h = vi.hoisted(() => ({
   execImpl: async (_cmd: string): Promise<{ stdout: string; stderr: string; code: number }> =>
     ({ stdout: 'patch', stderr: '', code: 0 }),
   moduleDir: '/data/adb/modules/specter' as string | null,
-  lastDialog: null as (HTMLElement & { close: ReturnType<typeof vi.fn> }) | null,
 }));
 
-const { exec, cfgSet, showToast, appendToOutput, openSubPage } = vi.hoisted(() => {
+const { exec, cfgSet, showToast, openSubPage, openAppRegenerateDialog } = vi.hoisted(() => {
   const showToast = vi.fn();
   return {
     exec: vi.fn((cmd: string) => h.execImpl(cmd)),
     cfgSet: vi.fn(),
     showToast,
-    appendToOutput: vi.fn(),
+    openAppRegenerateDialog: vi.fn(),
     openSubPage: vi.fn(async (_config: any) => ({
       overlay: document.createElement('div'),
       close: vi.fn(),
@@ -35,8 +34,8 @@ vi.mock('./utils.js', () => ({
 }));
 vi.mock('./toast.js', () => ({ showToast }));
 vi.mock('./i18n.js', () => ({ t: (_key: string, fallback = '') => fallback }));
-vi.mock('./terminal.js', () => ({ appendToOutput }));
 vi.mock('./subpage.js', () => ({ openSubPage }));
+vi.mock('./app-list-dialogs.js', () => ({ openAppRegenerateDialog }));
 
 import { openModeDialog, openModeSubpage, openRegenerateDialog } from './target-apps-dialogs.js';
 import type { TargetDialogsContext } from './target-apps-dialogs.js';
@@ -64,9 +63,9 @@ describe('target apps dialogs', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
     h.moduleDir = '/data/adb/modules/specter';
-    h.lastDialog = null;
     h.execImpl = async () => ({ stdout: 'patch', stderr: '', code: 0 });
     vi.clearAllMocks();
+    openAppRegenerateDialog.mockReset();
     exec.mockImplementation((cmd: string) => h.execImpl(cmd));
   });
 
@@ -146,34 +145,45 @@ describe('target apps dialogs', () => {
     expect(document.documentElement.style.overflow).toBe('hidden');
   });
 
-  it('regenerate dialog runs target.sh, refreshes and restores the list', async () => {
+  it('passes OMK regenerate options to the shared app-list dialog', () => {
     const ctx = makeCtx();
     openRegenerateDialog(ctx);
-    const d = h.lastDialog!;
 
-    click(d.querySelector('#ta-regenerate-confirm')!);
-    await vi.waitFor(() => expect(ctx.refreshApps).toHaveBeenCalled());
-
-    expect(d.close).toHaveBeenCalled();
-    expect(exec).toHaveBeenCalledWith(expect.stringContaining('features/target.sh'));
-    expect(showToast).toHaveBeenCalledWith('Target list regenerated', expect.objectContaining({ type: 'success' }));
-    expect(ctx.loading.style.display).toBe('none');
-    expect(ctx.list.style.display).toBe('');
+    expect(openAppRegenerateDialog).toHaveBeenCalledTimes(1);
+    const options = openAppRegenerateDialog.mock.calls[0]![0];
+    expect(options).toMatchObject({
+      confirmId: 'ta-regenerate-confirm',
+      title: 'Regenerate',
+      body: 'This will re-scan installed apps and rebuild the OMK scoop list. A backup will be saved.',
+      confirmLabel: 'Regenerate',
+      cancelLabel: 'Cancel',
+      successLabel: 'Target list regenerated',
+      logStart: '[TARGET] Regenerating OMK scoop list from installed apps...',
+      logDone: '[TARGET] Regeneration complete',
+      logFailed: '[TARGET] Regeneration failed',
+    });
+    expect(options.loading).toBe(ctx.loading);
+    expect(options.list).toBe(ctx.list);
   });
 
-  it('regenerate dialog logs failures and still restores the list', async () => {
+  it('regenerate options run target.sh and refresh the app list', async () => {
+    const ctx = makeCtx();
+    openRegenerateDialog(ctx);
+    const options = openAppRegenerateDialog.mock.calls[0]![0];
+
+    await options.run();
+    expect(exec).toHaveBeenCalledWith(expect.stringContaining('features/target.sh'));
+    await options.refresh();
+    expect(ctx.refreshApps).toHaveBeenCalled();
+  });
+
+  it('regenerate run propagates script failures to the shared dialog handler', async () => {
     h.execImpl = async () => { throw new Error('no shell'); };
     const ctx = makeCtx();
     openRegenerateDialog(ctx);
-    const d = h.lastDialog!;
+    const options = openAppRegenerateDialog.mock.calls[0]![0];
 
-    click(d.querySelector('#ta-regenerate-confirm')!);
-    await vi.waitFor(() => {
-      expect(appendToOutput).toHaveBeenCalledWith(expect.stringContaining('Regeneration failed'), true);
-    });
-    expect(ctx.refreshApps).not.toHaveBeenCalled();
-    expect(ctx.loading.style.display).toBe('none');
-    expect(ctx.list.style.display).toBe('');
+    await expect(options.run()).rejects.toThrow('no shell');
   });
 
   it('mode subpage saves bare and conditional through their radio callbacks', async () => {
@@ -247,13 +257,5 @@ describe('target apps dialogs', () => {
     }
   });
 
-  it('regenerate cancel closes the dialog without running the script', () => {
-    const ctx = makeCtx();
-    openRegenerateDialog(ctx);
-
-    click(h.lastDialog!.querySelector('.dialog-action-close')!);
-    expect(h.lastDialog!.close).toHaveBeenCalled();
-    expect(exec).not.toHaveBeenCalled();
-  });
 
 });
