@@ -7,7 +7,7 @@
 [![latest release](https://img.shields.io/github/v/release/dpejoh/specter?label=Release&logo=github)](https://github.com/dpejoh/specter/releases/latest)
 [![CI](https://github.com/dpejoh/specter/actions/workflows/build-test.yml/badge.svg)](https://github.com/dpejoh/specter/actions/workflows/build-test.yml)
 
-Strong integrity, Tricky Store management, detection cleanup. Clean, focused, no bloat.
+OMK-focused integrity tools, keybox management, detection cleanup. Clean, focused, no bloat.
 
 [Download](https://github.com/dpejoh/specter/releases/latest)
 
@@ -20,34 +20,31 @@ Strong integrity, Tricky Store management, detection cleanup. Clean, focused, no
 
 ## Quick start
 
-1. Install [Tricky Store](https://github.com/5ec1cff/TrickyStore/releases/latest) /
-   [TEESimulator](https://github.com/JingMatrix/TEESimulator/releases/latest) /
-   [Tricky Store OSS](https://github.com/beakthoven/TrickyStoreOSS/releases/latest)
-   [OhMyKeymint](https://github.com/qwq233/OhMyKeymint/releases/latest)
-   (Specter auto-installs Tricky Store OSS if none found)
-3. Install [Play Integrity Inject](https://github.com/KOWX712/PlayIntegrityFix/releases/latest)
-   or [Play Integrity Fork](https://github.com/osm0sis/PlayIntegrityFork/releases/latest)
-4. Install Specter via Magisk / KernelSU / APatch
-5. Reboot. First-boot runs backup, target, keybox.
-6. Open the WebUI
+1. Install [OhMyKeymint](https://github.com/qwq233/OhMyKeymint/releases/latest).
+2. Install [Play Integrity Inject](https://github.com/KOWX712/PlayIntegrityFix/releases/latest)
+   or [Play Integrity Fork](https://github.com/osm0sis/PlayIntegrityFork/releases/latest).
+3. Install Specter via Magisk / KernelSU / APatch.
+4. Reboot. First-boot runs backup, target, keybox and security-patch setup.
+5. Open the WebUI.
 
 ## Features
 
-- **Keybox**: multi-source catalog, revocation watch with auto-replace, custom keybox, backup/restore
-- **Auto Target**: inotify + polling for new apps
-- **App Targeting**: per-app states, suffixes
-- **Security Patch**: live fetch with offline fallback
-- **ROM Fingerprint**: cleans custom ROM props and prefixes
-- **ADB Disabler**: dev options, USB debugging, OEM unlock
-- **PIF**: auto-detect variant, apply a preferred fingerprint or fetch one
-- **GMS Kill**: force-stops DroidGuard/GMS, clears Play Store
-- **HMA-OSS**: scope manager page, config generation, auto-update
-- **Zygisk Next**: detection and configuration
-- **Detection Cleanup**: removes detector logs, temp dirs, caches
-- **Widevine L1**: writes DRM attestation keys via KmInstallKeybox
-- **Conflict Resolution**: aggressive modules disabled, passive coexists, TEESimulator WebUI feature ownership
-- **Scheduler**: keybox revocation watch, auto-target, HMA auto-update, autopif
-- **First-Boot**: backup originals, run default actions pipeline once
+- **OMK integration**: manages OMK injector.toml scoop targets and config.toml trust fields.
+- **Keybox**: multi-source catalog, revocation watch with auto-replace, custom keybox, backup/restore.
+- **Auto Target**: inotify + polling for new apps, updating OMK scoop targets.
+- **App Targeting**: manage the OMK scoop package list.
+- **Security Patch**: writes OMK trust security-patch values with live fetch and offline fallback.
+- **ROM Fingerprint**: cleans custom ROM props and prefixes.
+- **ADB Disabler**: dev options, USB debugging, OEM unlock.
+- **PIF**: auto-detect variant, apply a preferred fingerprint or fetch one.
+- **GMS Kill**: force-stops DroidGuard/GMS, clears Play Store.
+- **HMA-OSS**: scope manager page, config generation, auto-update.
+- **Zygisk Next**: detection and configuration.
+- **Detection Cleanup**: removes detector logs, temp dirs, caches.
+- **Widevine L1**: writes DRM attestation keys via KmInstallKeybox.
+- **Conflict Resolution**: handles conflicts with aggressive and moderate modules.
+- **Scheduler**: keybox revocation watch, auto-target, HMA auto-update, autopif.
+- **First-Boot**: backs up OMK files and runs the default actions pipeline once.
 
 ## Build
 
@@ -77,7 +74,7 @@ Specter is programmed not to cause problems, but an unlocked phone always comes 
 ## Thanks
 
 - [chiteroman](https://github.com/chiteroman/PlayIntegrityFix), [KOWX712](https://github.com/KOWX712/PlayIntegrityFix) and [osm0sis](https://github.com/osm0sis/PlayIntegrityFork). PIF and forks.
-- [5ec1cff](https://github.com/5ec1cff/TrickyStore), [JingMatrix](https://github.com/JingMatrix/TEESimulator), [beakthoven](https://github.com/beakthoven/TrickyStoreOSS), [qwq233](https://github.com/qwq233/OhMyKeymint). Tricky Store and forks.
+- [qwq233](https://github.com/qwq233/OhMyKeymint). OhMyKeymint.
 - [KOWX712](https://github.com/KOWX712/Tricky-Addon-Update-Target-List). Tricky Addon.
 - [eltavine](https://github.com/eltavine/Duck-Detector-Refactoring). Duck Detector.
 - [Citra-Standalone](https://github.com/Citra-Standalone/TSupport-Advance). TSupport-Advance.
