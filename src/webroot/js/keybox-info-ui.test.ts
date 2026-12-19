@@ -61,7 +61,7 @@ const activeKeybox: KeyboxInfoJson = {
   checked_at: '2026-11-06T10:00:00Z',
   revocation_status: '',
   revocation_reason: '',
-  file_path: '/data/adb/tricky_store/keybox.xml',
+  file_path: '/data/misc/keystore/omk/keybox.xml',
   file_size: 4096,
   file_modified: '2026-11-05T10:00:00Z',
 };
@@ -120,7 +120,7 @@ describe('keybox details page', () => {
     expect(row('Type')).toMatchObject({ value: 'RKP' });
     expect(row('Status')).toMatchObject({ value: 'Active' });
     expect(row('Serial')).toMatchObject({ value: 'abc123', mono: true, copyable: true });
-    expect(row('File')).toMatchObject({ value: '/data/adb/tricky_store/keybox.xml', copyable: true });
+    expect(row('File')).toMatchObject({ value: '/data/misc/keystore/omk/keybox.xml', copyable: true });
     expect(state.host?.querySelector('#keybox-info-install')).toBeNull();
   });
 
