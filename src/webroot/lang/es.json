@@ -15,7 +15,7 @@
   "kb_local_section": "Fuente personalizada",
   "kb_specter_keyboxes": "Keyboxes de Specter",
   "menu_google_services": "Servicios de Google",
-  "menu_tricky_store": "Gestión de keystore",
+  "menu_keystore": "Gestión de keystore",
   "menu_import_keybox": "Instalar Keybox",
   "menu_import_keybox_desc": "Explora los keyboxes disponibles e instala uno",
   "kb_catalog_auto": "Automático",
