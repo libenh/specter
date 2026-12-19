@@ -132,7 +132,7 @@ describe('target apps manager', () => {
     ]);
     expect((document.querySelector('#ta-loading') as HTMLElement).style.display).toBe('none');
     expect(itemByPkg('com.a.app').el.querySelector('.ta-state-text')?.textContent).toBeUndefined();
-    expect(itemByPkg('com.b.app').el.querySelector('.ta-state-text')?.textContent).toBe('');
+    expect(itemByPkg('com.b.app').el.querySelector('.ta-state-text')?.textContent).toBeUndefined();
   });
 
   it('toggles OMK scoop membership with item and state-circle clicks', async () => {
